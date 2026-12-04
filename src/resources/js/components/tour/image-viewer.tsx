@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import type { PointerEvent as ReactPointerEvent, WheelEvent } from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useReturnFocus } from '@/hooks/use-return-focus';
 import { clamp } from '@/lib/time';
 import type { TourImage } from '@/lib/types';
 import { KioskButton } from './kiosk-button';
@@ -36,12 +37,14 @@ export function ImageViewer({
     onIndexChange,
 }: Props) {
     const image = images[index];
+    const returnFocus = useReturnFocus();
 
     return (
         <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
             <DialogPrimitive.Portal>
                 <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-film/95 data-[state=closed]:animate-out data-[state=closed]:duration-150 data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:duration-200 data-[state=open]:fade-in-0" />
                 <DialogPrimitive.Content
+                    {...returnFocus}
                     className="kiosk on-dark fixed inset-0 z-50 flex flex-col bg-transparent text-white outline-none data-[state=open]:animate-in data-[state=open]:duration-250 data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.98]"
                     style={{ background: 'transparent', color: 'white' }}
                 >
