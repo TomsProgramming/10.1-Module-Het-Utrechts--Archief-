@@ -53,13 +53,24 @@ class FortifyServiceProvider extends ServiceProvider
 
     /**
      * Na 5 mislukte pogingen per minuut wordt inloggen tijdelijk geblokkeerd.
+     * De medewerker ziet dan een Nederlandse melding bij het formulier, geen Engelse
+     * foutpagina '429 Too Many Requests' (testrapport B4).
      */
     private function configureRateLimiting(): void
     {
         RateLimiter::for('login', function (Request $request) {
             $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());
 
-            return Limit::perMinute(5)->by($throttleKey);
+            return Limit::perMinute(5)
+                ->by($throttleKey)
+                ->response(function (Request $request, array $headers) {
+                    $seconds = max(1, (int) ($headers['Retry-After'] ?? 60));
+
+                    return back()
+                        ->withInput($request->only(Fortify::username()))
+                        ->withErrors([Fortify::username() => trans('auth.throttle', ['seconds' => $seconds])])
+                        ->withHeaders($headers);
+                });
         });
     }
 }
