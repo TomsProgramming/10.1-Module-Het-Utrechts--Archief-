@@ -10,13 +10,14 @@ Interactieve webapplicatie en CMS ‘Ontmoet de Oudegracht’
 | Geteste versie | Commit `6c99eb0` op branch `webapp-en-cms`. T06 is opnieuw getest na de oplossing van B1, in de commit na `6c99eb0`. |
 | Testdatum | 4 december 2026 |
 | Uitgevoerd door | Tom Tiedemann, met hulp van Claude Code (AI-assistent) voor het doorlopen en vastleggen van de tests |
-| Versie | 1.1 (B1 opgelost, T06 opnieuw getest) |
+| Versie | 1.2 (B1 opgelost en T06 opnieuw getest; B7 en B8 gevonden bij het opnemen van de demovideo en opgelost) |
 
 ## 1. Samenvatting
 
-- **Automatische tests:** alles geslaagd. 85 Pest-tests (303 controles) en 20 Vitest-tests slagen. Pint, PHPStan (level 7), lint, formattering en TypeScript geven geen fouten.
+- **Automatische tests:** alles geslaagd. 85 Pest-tests (303 controles) en 22 Vitest-tests slagen. Pint, PHPStan (level 7), lint, formattering en TypeScript geven geen fouten.
 - **Testgevallen T01–T26:** 15 geslaagd, 7 gedeeltelijk getest of geslaagd met een opmerking, 0 mislukt en 4 nog niet uitgevoerd.
 - **Belangrijkste fout opgelost:** de knop ‘Vorige plek’ bleef altijd uitgeschakeld (B1). Dat is opgelost en T06 is opnieuw getest en geslaagd.
+- **Gevonden bij het opnemen van de demovideo en opgelost:** sommige knoppen verloren hun lettergrootte of tekstkleur (B7), en na het verwijderen van een locatie bleef haar naam in het kruimelpad van het CMS staan (B8).
 - **Nog open:** de kaartpunten overlappen in de weergave ‘Hele route’ (B2), de focus gaat na een pop-up niet terug naar de knop (B3) en na 5 foute inlogpogingen verschijnt een Engelse foutpagina (B4).
 - **Nog niet getest:** echt digibord en echte iPad, Safari en Firefox, de usabilitytest met bezoekers en een CMS-gebruiker, offline werken en de duurtest van 8 uur. Zie hoofdstuk 7.
 
@@ -38,7 +39,7 @@ Testdata (een testlocatie, een testafbeelding en een testredacteur) heb ik allee
 | Controle | Commando | Resultaat |
 | --- | --- | --- |
 | Feature- en unit-tests backend (Pest) | `php artisan test` | **Geslaagd:** 85 geslaagd, 2 overgeslagen, 303 controles, 2,9 s |
-| Unit-tests frontend (Vitest): route, tijd, locaties | `npm test` | **Geslaagd:** 3 bestanden, 20 tests (2 erbij voor B1) |
+| Unit-tests frontend (Vitest): route, tijd, locaties | `npm test` | **Geslaagd:** 4 bestanden, 22 tests (2 voor B1, 2 voor B7) |
 | PHP-stijl (Pint) | `vendor/bin/pint --test` | **Geslaagd:** 97 bestanden |
 | Statische analyse (PHPStan, level 7) | `vendor/bin/phpstan analyse` | **Geslaagd:** geen fouten |
 | Lint en formattering (vite-plus) | `npm run check` | **Geslaagd:** 103 bestanden goed opgemaakt, geen waarschuwingen in 94 bestanden |
@@ -110,6 +111,8 @@ Uit de testchecklist van school:
 | B4 | Na 5 foute inlogpogingen ziet de medewerker een Engelse foutpagina ‘429 Too Many Requests’ in plaats van een Nederlandse melding bij het formulier. | Laag | T15 | Open |
 | B5 | De README zei dat de pijltjestoetsen naar de vorige of volgende plek gaan. In werkelijkheid spoelen ze 10 seconden. | Laag | T12 | Opgelost: README aangepast |
 | B6 | De service worker registreert niet in de gebruikte testbrowser, terwijl `/sw.js` wel laadt. Waarschijnlijk ligt dit aan die browser, maar dat moet in Chrome of Edge worden bevestigd. | Onbekend | T23 | Nog controleren |
+| B7 | Sommige knoppen in de webapp verliezen hun lettergrootte of tekstkleur. `cn()` gebruikt tailwind-merge, en dat zag de eigen lettergroottes `text-k-*` aan voor een tekstkleur. Daardoor kreeg ‘Geluid aan’ grotere letters dan de knoppen ernaast, en waren de pictogrammen op de rode knoppen (afspelen, pauzeren) donker in plaats van wit. Gevonden bij het opnemen van de demovideo. | Middel | T06, T14 | Opgelost: tailwind-merge kent nu de lettergroottes `text-k-*`. Twee unittests toegevoegd. Gecontroleerd in de demovideo. |
+| B8 | Na ‘Verwijderen’ en ‘Naar prullenbak’ blijft in het CMS de naam van de verwijderde locatie in het kruimelpad van het overzicht staan. Inertia bewaart bij een POST, PUT of DELETE de layout-props van de vorige pagina (`preserveState`). Gevonden bij het opnemen van de demovideo. | Laag | T21 | Opgelost: het locatieformulier ruimt zijn kruimelpad op als je de pagina verlaat. Gecontroleerd in de demovideo. |
 
 ## 7. Nog uit te voeren
 
@@ -128,4 +131,4 @@ Uit de testchecklist van school:
 
 De kern van de opdracht werkt: de film met de meelopende kaart, de informatie op de juiste plek, de wachtstand, de intro en het colofon, terug naar het begin, en een CMS waarmee een medewerker locaties, beelden en gebruikers beheert. Beveiliging en validatie doen wat het technisch ontwerp beschrijft, en de app is met één Docker-commando te installeren.
 
-De belangrijkste fout, B1 (‘Vorige plek’), is opgelost en opnieuw getest. Die raakte een eis uit de debriefing (S2, eigen knoppen om de film te bedienen). B2 tot en met B4 zijn kleinere verbeteringen voor de bediening en toegankelijkheid en staan nog open. Daarna moeten de tests uit hoofdstuk 7 nog worden gedaan, vooral op een echt touchscreen, met axe en Lighthouse, en met echte testers.
+De belangrijkste fout, B1 (‘Vorige plek’), is opgelost en opnieuw getest. Die raakte een eis uit de debriefing (S2, eigen knoppen om de film te bedienen). Bij het opnemen van de demovideo zijn nog twee fouten gevonden en opgelost (B7 en B8). B2 tot en met B4 zijn kleinere verbeteringen voor de bediening en toegankelijkheid en staan nog open. Daarna moeten de tests uit hoofdstuk 7 nog worden gedaan, vooral op een echt touchscreen, met axe en Lighthouse, en met echte testers.

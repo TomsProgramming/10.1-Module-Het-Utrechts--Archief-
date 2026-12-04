@@ -1,4 +1,11 @@
-import { Head, Link, router, setLayoutProps, useForm } from '@inertiajs/react';
+import {
+    Head,
+    Link,
+    resetLayoutProps,
+    router,
+    setLayoutProps,
+    useForm,
+} from '@inertiajs/react';
 import { ArrowLeft, Save, Trash2 } from 'lucide-react';
 import type { FormEvent, ReactNode } from 'react';
 import { useEffect } from 'react';
@@ -111,6 +118,10 @@ export default function LocationForm({
                       },
             ],
         });
+
+        // Na verwijderen of opslaan bewaart Inertia de layout-props (preserveState). Zonder
+        // opruimen blijft de naam van deze locatie dan in het kruimelpad van de volgende pagina staan (B8).
+        return () => resetLayoutProps();
     }, [isNew, location?.id, location?.code, location?.name]);
 
     return (

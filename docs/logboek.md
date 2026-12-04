@@ -25,12 +25,12 @@ Dit logboek bestaat uit drie delen:
 | Vr 4 december | GitHub Actions-workflow naar de hoofdmap verplaatst en op PHP 8.4 en Node 24 gezet. De tests slagen: 85 Pest-tests, Pint, PHPStan, lint en TypeScript. | Commits `41e3086`, `6c99eb0` |
 | Vr 4 december | Testgevallen T01–T26 doorlopen op een schone Docker-installatie, testrapport geschreven, plan van aanpak en dit logboek toegevoegd, README aangevuld met teaminformatie en een overzicht van de oplevering. | `docs/testrapport.md`, `docs/plan-van-aanpak.md` |
 | Vr 4 december | Fout B1 opgelost: ‘Vorige plek’ bleef altijd uit en ‘Volgende plek’ altijd aan. De knoppen rekenden met de tijd van de eerste render, die de React Compiler onthield. Nu rekent de bediening met de lopende filmtijd. Twee unittests toegevoegd en T06 opnieuw getest. | `video-controls.tsx`, `show.tsx`, testrapport B1 en T06 |
+| Vr 4 december | Demonstratievideo gemaakt (4:52): webapp op het digibord en de iPad, en het CMS. Automatisch opgenomen met een Playwright-script in Edge op een schone testinstallatie, met ondertitels, titelkaarten en hoofdstukken (ffmpeg). Bij het opnemen twee fouten gevonden en opgelost: lettergrootte en kleur van knoppen (B7) en het kruimelpad na verwijderen (B8). | `docs/demovideo.md`, `docs/demovideo/`, testrapport B7 en B8 |
 
 ## Nog te doen
 
 | Wanneer | Wat |
 | --- | --- |
-| Voor de presentatie | Demonstratievideo opnemen en de link in de README zetten |
 | Voor de presentatie | De overige fouten uit het testrapport (B2 tot en met B4) oplossen en opnieuw testen, en B6 controleren in Chrome of Edge |
 | Voor de presentatie | Tests die nog openstaan: echt digibord en iPad, Safari en Firefox, usabilitytest, offline en duurtest |
 | Wo 9 december | Eindpresentatie bij Het Utrechts Archief (inloop 09:45, start 10:00) |

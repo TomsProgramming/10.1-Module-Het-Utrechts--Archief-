@@ -6,7 +6,7 @@ Bezoekers varen op een digibord mee door de Oudegracht van 1929. De film loopt g
 
 | Map | Inhoud |
 | --- | --- |
-| `docs/` | Debriefing, offerte, technisch ontwerp, plan van aanpak, planning, testrapport en logboek |
+| `docs/` | Debriefing, offerte, technisch ontwerp, plan van aanpak, planning, testrapport, logboek en de demonstratievideo |
 | `docs/bronnen/` | Briefing en bronmateriaal van Het Utrechts Archief, formats van school |
 | `src/` | De applicatie (Laravel 13, Inertia v3, React 19, Tailwind 4) |
 
@@ -38,7 +38,7 @@ Het Utrechts Archief (Ellen Blom) levert de film, de teksten en de antwoorden op
 | CMS | [`src/`](src/) op `/beheer`, zie [Het CMS](#het-cms) |
 | Logboek | [`docs/logboek.md`](docs/logboek.md) en de commitgeschiedenis |
 | Testrapport | [`docs/testrapport.md`](docs/testrapport.md) |
-| Demonstratievideo | Nog op te nemen |
+| Demonstratievideo | [`docs/demovideo/ontmoet-de-oudegracht-demo.mp4`](docs/demovideo/ontmoet-de-oudegracht-demo.mp4) (4:52), met het draaiboek in [`docs/demovideo.md`](docs/demovideo.md) |
 
 ## Snel starten met Docker
 
