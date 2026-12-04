@@ -13,6 +13,11 @@ jobs:
   ci:
     runs-on: ubuntu-latest
 
+    # De applicatie staat in src/; de documenten in docs/ hebben geen tests.
+    defaults:
+      run:
+        working-directory: src
+
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
