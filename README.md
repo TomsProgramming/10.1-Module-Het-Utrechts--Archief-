@@ -204,10 +204,12 @@ composer run dev
 | `npm run check` | Lint en formattering (vite-plus) |
 | `vendor/bin/pint --test` | PHP-stijl |
 | `vendor/bin/phpstan analyse` | Statische analyse (level 7) |
+| `composer ci:check` | Alle controles hierboven achter elkaar, net als GitHub Actions bij elke push |
 
 ## Beveiliging
 
 - Alleen inloggen. Er is geen registratie of wachtwoordherstel, want een beheerder maakt de accounts aan.
+- Na 5 foute inlogpogingen per minuut is inloggen tijdelijk geblokkeerd, ook met het goede wachtwoord. De medewerker ziet dan bij het formulier een Nederlandse melding met het aantal seconden.
 - Gedeactiveerde accounts worden direct uitgelogd.
 - De rollen worden op de server gecontroleerd met policies en gates.
 - Uploads worden gecontroleerd op hun echte bestandstype, dus niet alleen op de extensie.
