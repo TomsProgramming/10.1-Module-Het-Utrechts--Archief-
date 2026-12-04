@@ -1,0 +1,367 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+| Huisstijl Het Utrechts Archief (technisch ontwerp 3.2).
+| Akzidenz-Grotesk Next als er een weblicentie is, anders Helvetica Neue / Arial.
+*/
+@theme {
+    --font-sans:
+        'Akzidenz-Grotesk Next', 'Akzidenz Grotesk', 'Helvetica Neue',
+        Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+
+    --color-hua-rood: #d72f19;
+    --color-hua-rood-donker: #b02412;
+    --color-hua-groen: #247065;
+    --color-hua-blauw: #455cc7;
+    --color-inkt: #1b1a17;
+    --color-papier: #f6f3ec;
+    --color-papier-donker: #ebe6db;
+    --color-film: #11100e;
+
+    /* Lettergroottes voor het digibord: leesbaar op een paar meter, niet te groot op een iPad. */
+    --text-k-xs: clamp(0.8125rem, 0.6rem + 0.38vw, 1.5rem);
+    --text-k-sm: clamp(0.9375rem, 0.68rem + 0.48vw, 1.875rem);
+    --text-k-base: clamp(1.0625rem, 0.76rem + 0.62vw, 2.5rem);
+    --text-k-lg: clamp(1.25rem, 0.86rem + 0.8vw, 3rem);
+    --text-k-xl: clamp(1.625rem, 1rem + 1.3vw, 4.25rem);
+    --text-k-2xl: clamp(2.25rem, 1.2rem + 2.4vw, 7rem);
+
+    /* Bedieningsknoppen: op het digibord minimaal 64 px (technisch ontwerp 7.1). */
+    --spacing-kc: clamp(3.25rem, 3.6vw, 8.75rem);
+    /* Aanraakpunten op kaart en tijdlijn: minimaal 48 px. */
+    --spacing-kt: clamp(3rem, 2.7vw, 6.5rem);
+    /* Ruimte tussen de vlakken. */
+    --spacing-kg: clamp(0.5rem, 0.75vw, 2rem);
+
+    --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-success: var(--success);
+    --color-warning: var(--warning);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+    --background: oklch(0.992 0.003 85);
+    --foreground: oklch(0.21 0.008 80);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.21 0.008 80);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.21 0.008 80);
+    /* Hoofdknoppen (zoals Opslaan) zijn rood (technisch ontwerp 8.2). Wit op #D72F19 = 4,9:1. */
+    --primary: #d72f19;
+    --primary-foreground: oklch(1 0 0);
+    --secondary: oklch(0.962 0.006 85);
+    --secondary-foreground: oklch(0.25 0.008 80);
+    --muted: oklch(0.962 0.006 85);
+    --muted-foreground: oklch(0.47 0.01 80);
+    --accent: oklch(0.955 0.008 85);
+    --accent-foreground: oklch(0.25 0.008 80);
+    --destructive: #b02412;
+    --destructive-foreground: #b02412;
+    --success: #247065;
+    --warning: #8a5a00;
+    --border: oklch(0.905 0.008 85);
+    --input: oklch(0.86 0.01 85);
+    /* Focusrand in een huisstijlkleur (WCAG 2.4.7). */
+    --ring: #455cc7;
+    --chart-1: #d72f19;
+    --chart-2: #247065;
+    --chart-3: #455cc7;
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.769 0.188 70.08);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.975 0.005 85);
+    --sidebar-foreground: oklch(0.21 0.008 80);
+    --sidebar-primary: #d72f19;
+    --sidebar-primary-foreground: oklch(1 0 0);
+    --sidebar-accent: oklch(0.935 0.008 85);
+    --sidebar-accent-foreground: oklch(0.21 0.008 80);
+    --sidebar-border: oklch(0.905 0.008 85);
+    --sidebar-ring: #455cc7;
+}
+
+.dark {
+    color-scheme: dark;
+    --background: oklch(0.17 0.004 80);
+    --foreground: oklch(0.97 0.004 85);
+    --card: oklch(0.2 0.004 80);
+    --card-foreground: oklch(0.97 0.004 85);
+    --popover: oklch(0.2 0.004 80);
+    --popover-foreground: oklch(0.97 0.004 85);
+    --primary: #e8452e;
+    --primary-foreground: oklch(1 0 0);
+    --secondary: oklch(0.27 0.004 80);
+    --secondary-foreground: oklch(0.97 0.004 85);
+    --muted: oklch(0.27 0.004 80);
+    --muted-foreground: oklch(0.72 0.006 85);
+    --accent: oklch(0.27 0.004 80);
+    --accent-foreground: oklch(0.97 0.004 85);
+    --destructive: #f0634d;
+    --destructive-foreground: #f0634d;
+    --success: #5fb8a9;
+    --warning: #e0b04a;
+    --border: oklch(0.3 0.004 80);
+    --input: oklch(0.34 0.004 80);
+    --ring: #8e9ef0;
+    --chart-1: #e8452e;
+    --chart-2: #5fb8a9;
+    --chart-3: #8e9ef0;
+    --chart-4: oklch(0.627 0.265 303.9);
+    --chart-5: oklch(0.645 0.246 16.439);
+    --sidebar: oklch(0.2 0.004 80);
+    --sidebar-foreground: oklch(0.97 0.004 85);
+    --sidebar-primary: #e8452e;
+    --sidebar-primary-foreground: oklch(1 0 0);
+    --sidebar-accent: oklch(0.27 0.004 80);
+    --sidebar-accent-foreground: oklch(0.97 0.004 85);
+    --sidebar-border: oklch(0.3 0.004 80);
+    --sidebar-ring: #8e9ef0;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--ring);
+        outline-offset: 2px;
+    }
+}
+
+/*
+| Knoppen voelen responsief: iets kleiner bij indrukken (100–160 ms).
+*/
+@utility pressable {
+    transition:
+        transform 140ms var(--ease-out-strong),
+        background-color 160ms ease,
+        color 160ms ease,
+        box-shadow 160ms ease,
+        opacity 160ms ease;
+
+    &:active:not(:disabled) {
+        transform: scale(0.97);
+    }
+}
+
+/* ------------------------------------------------------------------
+| Webapp voor het digibord
+| ------------------------------------------------------------------ */
+
+.kiosk {
+    background: var(--color-papier);
+    color: var(--color-inkt);
+    /* Geen per ongeluk in- of uitzoomen; alleen de beeldviewer staat zoomen toe. */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    overscroll-behavior: none;
+}
+
+.kiosk :focus-visible {
+    outline: 4px solid var(--color-hua-blauw);
+    outline-offset: 3px;
+}
+
+.kiosk .on-dark :focus-visible,
+.kiosk .on-dark:focus-visible {
+    outline-color: #ffffff;
+}
+
+/* Historische uitstraling van de kaart: de rode route en punten springen eruit. */
+.kaart-tegels {
+    filter: grayscale(0.9) sepia(0.18) contrast(0.92) brightness(1.04);
+}
+
+.leaflet-container {
+    font-family: var(--font-sans);
+    background: #e9e4d8;
+}
+
+.leaflet-container .leaflet-control-attribution {
+    background: rgb(246 243 236 / 0.85);
+    color: #3c3a35;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-top-left-radius: 6px;
+}
+
+.kiosk .leaflet-container .leaflet-control-attribution {
+    font-size: var(--text-k-xs);
+}
+
+/* Leaflet zet zelf een focusrand; we gebruiken de huisstijlkleur. */
+.leaflet-container .leaflet-marker-icon:focus-visible {
+    outline: none;
+}
+
+.leaflet-container .leaflet-marker-icon:focus-visible .kaartpunt {
+    outline: 4px solid var(--color-hua-blauw);
+    outline-offset: 3px;
+}
+
+.kaartpunt {
+    transition:
+        transform 200ms var(--ease-out-strong),
+        background-color 200ms ease,
+        color 200ms ease,
+        box-shadow 200ms ease;
+}
+
+.kaartpunt[data-active='true'] {
+    transform: scale(1.18);
+}
+
+.leaflet-marker-icon:active .kaartpunt {
+    transform: scale(0.94);
+}
+
+.boot {
+    will-change: transform;
+}
+
+/* Rustige golf onder de boot. */
+@keyframes boot-golf {
+    0% {
+        transform: scale(0.6);
+        opacity: 0.55;
+    }
+    100% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+}
+
+.boot-golf {
+    animation: boot-golf 2.4s ease-out infinite;
+}
+
+/* "Tik om te beginnen" ademt rustig, zodat het scherm op afstand opvalt. */
+@keyframes tik-ring {
+    0% {
+        transform: scale(0.96);
+        opacity: 0.7;
+    }
+    70% {
+        transform: scale(1.25);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1.25);
+        opacity: 0;
+    }
+}
+
+.tik-ring {
+    animation: tik-ring 2.6s var(--ease-out-strong) infinite;
+}
+
+/* Filmkorrel over de stille film uit 1929. */
+.film-korrel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(
+        rgb(255 255 255 / 0.05) 1px,
+        transparent 1px
+    );
+    background-size: 3px 3px;
+    mix-blend-mode: overlay;
+}
+
+/* Ondertitels: groot, rustig en met genoeg contrast op elk beeld. */
+.ondertitel {
+    background: rgb(17 16 14 / 0.82);
+    color: #fff;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+/* Tijdlijn: de voortgang verschuift via transform, zonder React te laten hertekenen. */
+.tijdlijn-voortgang {
+    transform-origin: left center;
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .boot-golf,
+    .tik-ring {
+        animation: none;
+    }
+
+    .kaartpunt,
+    .pressable {
+        transition: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

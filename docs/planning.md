@@ -34,7 +34,7 @@ Het board is de actuele planning. Elke kaart heeft een deadline, een label en de
 | 2 | 16–20 november | Debriefing, offerte, technisch ontwerp, Trello-planning |
 | 3 | 23–27 november | Plan van aanpak, vragen naar HUA, Laravel-project, database, CMS (inloggen, locaties, afbeeldingen, route), videospeler, meelopende kaart, infopaneel |
 | 4 | 30 november – 4 december | Intro en colofon, startweergave, geluid, responsive, toegankelijkheid, Docker, testen en testrapport, README, demovideo, presentatie voorbereiden |
-| 5 | 7–8 december | Eindpresentatie bij HUA (ma 7 dec, 10:00–12:00), evaluatie en reflectie |
+| 5 | 7–9 december | Eindpresentatie bij HUA (wo 9 dec, inloop 09:45, start 10:00), evaluatie en reflectie |
 
 ## Mijlpalen
 
@@ -43,7 +43,7 @@ Het board is de actuele planning. Elke kaart heeft een deadline, een label en de
 | Ma 23 november | Plan van aanpak af; open vragen en offerte naar Ellen Blom |
 | Vr 27 november | HUA levert video en ontbrekende teksten aan; CMS en kern van de webapp werken |
 | Vr 4 december | Alles af: getest, testrapport, handleiding, demovideo en presentatie |
-| Ma 7 december | Eindpresentatie bij Het Utrechts Archief |
+| Wo 9 december | Eindpresentatie bij Het Utrechts Archief (volgens de modulepagina; eerder stond hier ma 7 december) |
 
 ## Urenverdeling (maximaal 40 uur)
 
