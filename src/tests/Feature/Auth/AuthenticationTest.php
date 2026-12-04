@@ -65,6 +65,24 @@ class AuthenticationTest extends TestCase
             'password' => 'wrong-password',
         ]);
 
-        $response->assertTooManyRequests();
+        // Een Nederlandse melding bij het formulier, geen Engelse foutpagina (B4).
+        $response->assertRedirect();
+        $response->assertSessionHasErrors('email');
+        $this->assertStringStartsWith('Te veel inlogpogingen.', session('errors')->first('email'));
+        $this->assertGuest();
+    }
+
+    public function test_a_blocked_login_is_not_let_through_with_the_right_password()
+    {
+        $user = User::factory()->create();
+
+        RateLimiter::increment(md5('login'.implode('|', [$user->email, '127.0.0.1'])), amount: 5);
+
+        $this->post(route('login.store'), [
+            'email' => $user->email,
+            'password' => 'password',
+        ])->assertSessionHasErrors('email');
+
+        $this->assertGuest();
     }
 }

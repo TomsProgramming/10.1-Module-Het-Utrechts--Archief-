@@ -1,6 +1,7 @@
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { useReturnFocus } from '@/hooks/use-return-focus';
 import { cn } from '@/lib/utils';
 import { KioskButton } from './kiosk-button';
 
@@ -30,11 +31,14 @@ export function KioskDialog({
     className,
     hideClose,
 }: Props) {
+    const returnFocus = useReturnFocus();
+
     return (
         <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
             <DialogPrimitive.Portal>
                 <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-inkt/45 backdrop-blur-[2px] data-[state=closed]:animate-out data-[state=closed]:duration-150 data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:duration-200 data-[state=open]:fade-in-0" />
                 <DialogPrimitive.Content
+                    {...returnFocus}
                     className={cn(
                         'kiosk fixed top-1/2 left-1/2 z-50 flex max-h-[min(88dvh,100%)] w-[min(92vw,62em)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[clamp(1rem,1.4vw,2.5rem)] bg-papier text-k-base shadow-[0_30px_80px_-20px_rgb(0_0_0/0.45)] outline-none',
                         'data-[state=open]:animate-in data-[state=open]:duration-250 data-[state=open]:ease-[cubic-bezier(0.23,1,0.32,1)] data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',

@@ -66,6 +66,8 @@
             "Composer\\Config::disableProcessTimeout",
             "npm run check",
             "npm run types:check",
+            "@putenv LARAVEL_BYPASS_ENV_CHECK=1",
+            "npm test",
             "@test"
         ],
         "types:check": [
