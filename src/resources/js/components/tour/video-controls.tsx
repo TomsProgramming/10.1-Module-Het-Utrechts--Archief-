@@ -10,36 +10,41 @@ import {
 } from 'lucide-react';
 import type { Clock } from '@/hooks/use-video-clock';
 import { useClockTime } from '@/hooks/use-video-clock';
+import { nextLocation, previousLocation } from '@/lib/locations';
 import { formatTime } from '@/lib/time';
+import type { TourLocation } from '@/lib/types';
 import { KioskButton } from './kiosk-button';
 
 type Props = {
     clock: Clock;
+    locations: TourLocation[];
     paused: boolean;
     captionsOn: boolean;
     onToggleCaptions: () => void;
     onPrevious: () => void;
     onNext: () => void;
-    hasPrevious: boolean;
-    hasNext: boolean;
 };
 
 /**
  * Videobediening: afspelen/pauzeren, 10 seconden terug of vooruit, vorige en volgende plek
  * (technisch ontwerp 7.1). Alle knoppen zijn op het digibord minimaal 64 pixels hoog.
+ *
+ * Of 'Vorige plek' en 'Volgende plek' aan staan, hangt af van de tijd in de film. Die
+ * komt uit useClockTime, zodat de knoppen meeveranderen terwijl de film speelt (B1).
  */
 export function VideoControls({
     clock,
+    locations,
     paused,
     captionsOn,
     onToggleCaptions,
     onPrevious,
     onNext,
-    hasPrevious,
-    hasNext,
 }: Props) {
     const time = useClockTime(clock);
     const duration = clock.getDuration();
+    const hasPrevious = previousLocation(locations, time) !== null;
+    const hasNext = nextLocation(locations, time) !== null;
 
     return (
         <div

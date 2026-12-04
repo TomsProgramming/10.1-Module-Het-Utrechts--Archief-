@@ -118,9 +118,6 @@ export default function TourShow({ content: initialContent }: Props) {
         setSoundOn((on) => !on);
     }, [unlock]);
 
-    const previous = previousLocation(locations, clock.getTime());
-    const next = nextLocation(locations, clock.getTime());
-
     // Toetsenbord: spatie speelt af of pauzeert, pijltjes spoelen 10 seconden (T12).
     useEffect(() => {
         if (attract) {
@@ -211,6 +208,7 @@ export default function TourShow({ content: initialContent }: Props) {
                         </div>
                         <VideoControls
                             clock={clock}
+                            locations={locations}
                             paused={paused}
                             captionsOn={captionsOn}
                             onToggleCaptions={() => setCaptionsOn((on) => !on)}
@@ -234,8 +232,6 @@ export default function TourShow({ content: initialContent }: Props) {
                                     goTo(target);
                                 }
                             }}
-                            hasPrevious={previous !== null}
-                            hasNext={next !== null}
                         />
                     </section>
 

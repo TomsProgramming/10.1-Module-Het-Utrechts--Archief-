@@ -37,6 +37,19 @@ describe('nextLocation en previousLocation', () => {
         expect(previousLocation(locations, 45)?.id).toBe(2);
         expect(previousLocation(locations, 31)?.id).toBe(1);
     });
+
+    // De knoppen 'Vorige plek' en 'Volgende plek' staan uit als deze functies null geven (B1).
+    it('heeft alleen in de eerste seconden van de film geen vorige plek', () => {
+        expect(previousLocation(locations, 0)).toBeNull();
+        expect(previousLocation(locations, 2)).toBeNull();
+        expect(previousLocation(locations, 8)?.id).toBe(1);
+    });
+
+    it('heeft na de start van de laatste plek geen volgende plek meer', () => {
+        expect(nextLocation(locations, 0)?.id).toBe(2);
+        expect(nextLocation(locations, 50)).toBeNull();
+        expect(nextLocation(locations, 80)).toBeNull();
+    });
 });
 
 describe('paragraphs', () => {

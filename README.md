@@ -6,8 +6,39 @@ Bezoekers varen op een digibord mee door de Oudegracht van 1929. De film loopt g
 
 | Map | Inhoud |
 | --- | --- |
-| `docs/` | Debriefing, offerte, technisch ontwerp en planning |
+| `docs/` | Debriefing, offerte, technisch ontwerp, plan van aanpak, planning, testrapport en logboek |
+| `docs/bronnen/` | Briefing en bronmateriaal van Het Utrechts Archief, formats van school |
 | `src/` | De applicatie (Laravel 13, Inertia v3, React 19, Tailwind 4) |
+
+## Team
+
+**Team Oeteldonk:** Tom Tiedemann (klas 3WDV1). Ik werk zelfstandig en heb daarom alle rollen:
+
+| Rol | Verantwoordelijk voor |
+| --- | --- |
+| Projectleider en product owner | Contact met de docent en Het Utrechts Archief, planning, prioriteiten (MoSCoW) |
+| Ontwerper | Gebruikersinterface in de huisstijl van HUA, toegankelijkheid |
+| Developer | Webapp, CMS, database en Docker |
+| Tester | Testgevallen, usabilitytest en testrapport |
+
+Het Utrechts Archief (Ellen Blom) levert de film, de teksten en de antwoorden op de open vragen.
+
+## Oplevering
+
+| Onderdeel | Waar |
+| --- | --- |
+| Teamnaam en teaminformatie | [Team](#team) hierboven |
+| Git-repository | Deze repository. README, `docs/` en `src/` staan in de hoofdmap |
+| Debriefing | [`docs/debriefing.docx`](docs/debriefing.docx) |
+| Technisch ontwerp | [`docs/technisch-ontwerp.docx`](docs/technisch-ontwerp.docx) |
+| Plan van aanpak | [`docs/plan-van-aanpak.md`](docs/plan-van-aanpak.md) |
+| Planning | [`docs/planning.md`](docs/planning.md) met de link naar het Trello-board |
+| Offerte | [`docs/offerte.docx`](docs/offerte.docx) |
+| Interactieve webapplicatie | [`src/`](src/), zie [De webapp](#de-webapp) |
+| CMS | [`src/`](src/) op `/beheer`, zie [Het CMS](#het-cms) |
+| Logboek | [`docs/logboek.md`](docs/logboek.md) en de commitgeschiedenis |
+| Testrapport | [`docs/testrapport.md`](docs/testrapport.md) |
+| Demonstratievideo | Nog op te nemen |
 
 ## Snel starten met Docker
 
@@ -63,7 +94,7 @@ Stoppen doe je met `docker compose -f compose.prod.yaml down`. Voeg `-v` alleen 
 - **Infopanelen:** tekst en maximaal drie archiefbeelden, die je kunt vergroten.
 - **Toegankelijk (WCAG 2.1 AA):** ondertitels, een tekstversie, toetsenbordbediening, grote raakvlakken en respect voor "minder beweging".
   - Spatie start of pauzeert de film.
-  - Pijl links en pijl rechts gaan naar de vorige of volgende plek.
+  - Pijl links en pijl rechts spoelen 10 seconden terug of vooruit.
 - **Terug naar begin:** na een instelbare tijd zonder aanraking gaat de app terug naar de wachtstand.
 - **Offline:** een service worker bewaart de app, zodat een haperend netwerk de tentoonstelling niet stillegt.
 
