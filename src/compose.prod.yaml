@@ -1,0 +1,107 @@
+# Ontmoet de Oudegracht – productie-opzet met Docker Compose
+#
+# Starten:   docker compose -f compose.prod.yaml up -d --build
+# Openen:    http://localhost:8080          (webapp voor het digibord)
+#            http://localhost:8080/beheer   (CMS)
+#
+# Alle instellingen hebben een veilige standaardwaarde voor lokaal gebruik.
+# Op een echte server zet je eigen wachtwoorden in een .env-bestand naast dit
+# bestand (zie .env.docker.example).
+
+name: oudegracht
+
+x-app-env: &app-env
+    APP_NAME: 'Ontmoet de Oudegracht'
+    APP_URL: ${APP_URL:-http://localhost:8080}
+    APP_KEY: ${APP_KEY:-}
+    APP_LOCALE: nl
+    APP_FALLBACK_LOCALE: nl
+    APP_FAKER_LOCALE: nl_NL
+    # Database: de app gebruikt een gebruiker met beperkte rechten.
+    DB_CONNECTION: mysql
+    DB_HOST: db
+    DB_PORT: 3306
+    DB_DATABASE: oudegracht
+    DB_USERNAME: ${DB_APP_USERNAME:-oudegracht_app}
+    DB_PASSWORD: ${DB_APP_PASSWORD:-app-wachtwoord-wijzig-mij}
+    DB_MIGRATE_USERNAME: oudegracht
+    DB_MIGRATE_PASSWORD: ${DB_PASSWORD:-beheer-wachtwoord-wijzig-mij}
+    SESSION_DRIVER: database
+    SESSION_LIFETIME: 120
+    SESSION_SECURE_COOKIE: ${SESSION_SECURE_COOKIE:-false}
+    CACHE_STORE: database
+    QUEUE_CONNECTION: sync
+    FILESYSTEM_DISK: public
+    MAIL_MAILER: log
+    # Eerste beheerder; wordt alleen aangemaakt als er nog geen gebruikers zijn.
+    ADMIN_NAME: ${ADMIN_NAME:-Beheerder}
+    ADMIN_EMAIL: ${ADMIN_EMAIL:-beheer@oudegracht.test}
+    ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Oudegracht-1929!}
+
+services:
+    app:
+        build:
+            context: .
+            target: app
+        image: oudegracht-app:latest
+        restart: unless-stopped
+        environment:
+            <<: *app-env
+            CONTAINER_ROLE: app
+        ports:
+            - '${APP_PORT:-8080}:8080'
+        volumes:
+            - storage:/app/storage
+        depends_on:
+            db:
+                condition: service_healthy
+        networks: [intern]
+
+    scheduler:
+        image: oudegracht-app:latest
+        restart: unless-stopped
+        environment:
+            <<: *app-env
+            CONTAINER_ROLE: scheduler
+        command: ['php', 'artisan', 'schedule:work']
+        healthcheck:
+            disable: true
+        volumes:
+            - storage:/app/storage
+        depends_on:
+            app:
+                condition: service_healthy
+        networks: [intern]
+
+    db:
+        image: mysql:8.4
+        restart: unless-stopped
+        environment:
+            MYSQL_DATABASE: oudegracht
+            MYSQL_USER: oudegracht
+            MYSQL_PASSWORD: ${DB_PASSWORD:-beheer-wachtwoord-wijzig-mij}
+            MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root-wachtwoord-wijzig-mij}
+            DB_APP_USERNAME: ${DB_APP_USERNAME:-oudegracht_app}
+            DB_APP_PASSWORD: ${DB_APP_PASSWORD:-app-wachtwoord-wijzig-mij}
+        volumes:
+            - db-data:/var/lib/mysql
+            - ./docker/mysql:/docker-entrypoint-initdb.d:ro
+        healthcheck:
+            test:
+                [
+                    'CMD-SHELL',
+                    'mysqladmin ping -h 127.0.0.1 -uroot -p"$$MYSQL_ROOT_PASSWORD" --silent',
+                ]
+            interval: 5s
+            timeout: 5s
+            retries: 30
+            start_period: 20s
+        # Geen poort naar buiten: alleen app en scheduler kunnen bij de database.
+        networks: [intern]
+
+volumes:
+    storage:
+    db-data:
+
+networks:
+    intern:
